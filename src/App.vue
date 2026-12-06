@@ -52,7 +52,7 @@ onUnmounted(() => { clearInterval(timer); reduced.removeEventListener('change', 
   <a class="skip" href="#main">Skip to content</a>
   <div class="ambient" aria-hidden="true"></div>
   <header class="site-header wrap">
-    <a class="wordmark" href="#" aria-label="Dylan Dugadko home">dylan<span>.</span>dugadko<span class="cursor">_</span></a>
+    <a class="wordmark" href="#" aria-label="Dylan Dugadko home"><span class="name-initial">d</span>ylan<span>.</span><span class="name-initial">d</span>ugadko<span class="cursor">_</span></a>
     <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#toolkit">Toolkit</a><a href="#about">About</a></nav>
     <div class="header-actions"><button class="theme-toggle" @click="toggleTheme" :aria-label="`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`">{{ theme === 'light' ? '☾' : '☀' }}</button><button class="button small" @click="openContact">Let’s talk <span>↗</span></button></div>
   </header>
@@ -102,6 +102,6 @@ onUnmounted(() => { clearInterval(timer); reduced.removeEventListener('change', 
 
     <section class="contact-banner"><div><p class="mono">HAVE A ROLE OR A PROJECT IN MIND?</p><h2>Let’s build something good.</h2></div><button class="button primary" @click="openContact">Say hello <span>↗</span></button><span class="banner-star" aria-hidden="true">✳</span></section>
   </main>
-  <footer class="wrap"><a class="wordmark" href="#">dylan.dugadko<span>_</span></a><p>Built with curiosity. And Vue.</p><div><a href="https://github.com/dyldug" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/dylan-dugadko" target="_blank" rel="noreferrer">LinkedIn ↗</a><button class="text-button" @click="openContact">Email ↗</button></div></footer>
+  <footer class="wrap"><a class="wordmark" href="#"><span class="name-initial">d</span>ylan.<span class="name-initial">d</span>ugadko<span>_</span></a><p>Built with curiosity. And Vue.</p><div><a href="https://github.com/dyldug" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/dylan-dugadko" target="_blank" rel="noreferrer">LinkedIn ↗</a><button class="text-button" @click="openContact">Email ↗</button></div></footer>
   <dialog ref="contact" class="contact-dialog" @close="restoreFocus" @click="e => { if (e.target === contact) contact.close() }"><div class="dialog-content"><button class="dialog-close" aria-label="Close contact dialog" @click="contact.close()">×</button><p class="mono">LET’S CONNECT</p><h2>Good things start<br>with a hello<span>.</span></h2><p>Have an opportunity, a question, or something interesting to share? Send me an email.</p><a class="email-address" href="mailto:Dylan.dugadko@gmail.com">Dylan.dugadko@gmail.com</a><div class="dialog-actions"><a class="button primary" href="mailto:Dylan.dugadko@gmail.com">Open email app ↗</a><button class="button" @click="copyEmail">{{ copied ? 'Copied ✓' : 'Copy address' }}</button></div><p class="copy-status" role="status">{{ copyMessage }}</p></div></dialog>
 </template>

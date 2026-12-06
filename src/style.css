@@ -1204,3 +1204,6 @@ html[data-theme] {
     grid-template-columns: 1fr;
   }
 }
+.wordmark .name-initial {
+  color: #9b8ad2;
+}
