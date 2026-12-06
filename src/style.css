@@ -1205,5 +1205,5 @@ html[data-theme] {
   }
 }
 .wordmark .name-initial {
-  color: #9b8ad2;
+  color: var(--accent-ink);
 }
