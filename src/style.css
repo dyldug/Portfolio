@@ -1193,3 +1193,14 @@ html[data-theme] {
 .concept-pill {
   color: #2e2b43;
 }
+.project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.portfolio-concept h3 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+@media (max-width: 800px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}

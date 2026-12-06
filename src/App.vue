@@ -3,8 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 
 const projects = [
   { name: 'Weather Ops Dashboard', short: 'Weather Ops', type: '01 / CURRENT BUILD', category: 'Full-stack · Containers', description: 'From a weather lookup to a platform I can operate. A Vue dashboard, FastAPI backend, and persistent PostgreSQL storage, packaged with Docker Compose.', tags: ['Vue', 'FastAPI', 'PostgreSQL', 'Docker'], repo: 'weather-ops-dashboard', detail: 'Saved cities, weather lookup history, database migrations, and backend tests. CI, Kubernetes, and observability are the next stages.', kind: 'weather' },
-  { name: 'Real-Time Chat', short: 'Cloud Chat', type: '02 / CLOUD PROJECT', category: 'Azure · Infrastructure as code', description: 'Exploring the infrastructure behind a chat application: a Python service with Terraform, Kubernetes, and a GitOps deployment approach on Azure.', tags: ['Azure', 'Terraform', 'Kubernetes', 'Argo CD'], repo: 'real-time-chat', detail: 'The repository brings together AKS infrastructure, Helm deployment, secret management, and application monitoring. Explore the source for implementation details.', kind: 'cloud' },
-  { name: 'This little corner of the web', short: 'Portfolio', type: '03 / YOU ARE HERE', category: 'Frontend · GitHub Pages', description: 'A personal space for the things I build. Made with Vue, a little periwinkle, and the belief that a technical portfolio can have some personality.', tags: ['Vue', 'Vite', 'GitHub Pages'], repo: 'Portfolio', detail: 'Responsive layouts, time-aware themes, accessible project controls, and a showcase that puts the work first.', kind: 'portfolio' },
+  { name: 'Developer Portfolio', short: 'Portfolio', type: '02 / PORTFOLIO', category: 'Frontend · GitHub Pages', description: 'A responsive Vue portfolio presenting my DevOps projects, technical background, and approach to building and operating applications.', tags: ['Vue', 'Vite', 'GitHub Pages'], repo: 'Portfolio', detail: 'Built with Vue and Vite, deployed through GitHub Actions to GitHub Pages. Includes adaptive themes, keyboard-accessible controls, and a responsive project showcase.', kind: 'portfolio' },
 ]
 const selected = ref(0)
 const project = computed(() => projects[selected.value])
@@ -69,7 +68,7 @@ onUnmounted(() => { clearInterval(timer); reduced.removeEventListener('change', 
       </div>
 
       <div class="showcase">
-        <div class="showcase-heading"><span class="mono">ON MY WORKBENCH</span><span class="mini-tag">{{ String(selected + 1).padStart(2, '0') }} / 03</span></div>
+        <div class="showcase-heading"><span class="mono">ON MY WORKBENCH</span><span class="mini-tag">{{ String(selected + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}</span></div>
         <div class="project-window">
           <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{{ project.repo }}</span><span aria-hidden="true">↗</span></div>
           <Transition name="preview" mode="out-in">
@@ -80,11 +79,10 @@ onUnmounted(() => { clearInterval(timer); reduced.removeEventListener('change', 
                 <div class="weather-main"><div><p>ASHDOD, ISRAEL</p><strong>24<span>°</span></strong><p>A little sunshine. A lot of possibility.</p></div><div class="sun" aria-hidden="true">☀</div></div>
                 <div class="weather-bottom"><span>Vue frontend</span><b>→</b><span>FastAPI</span><b>→</b><span>PostgreSQL</span></div>
               </div>
-              <div v-else-if="project.kind === 'cloud'" class="cloud-concept"><span class="mono">INFRASTRUCTURE / CONCEPT</span><h3>Small messages.<br>Cloud-sized thinking.</h3><div class="architecture"><span>Git + Argo CD</span><b>↓</b><span>Azure Kubernetes</span><b>↓</b><span>Flask + PostgreSQL</span></div></div>
-              <div v-else class="portfolio-concept"><span class="mono">A PERSONAL WORKSPACE</span><h3>Build things.<br>Stay curious<span>✳</span></h3><p>Code, cloud, and a few things in between.</p><span class="concept-pill">dylan.dugadko_</span></div>
+              <div v-else class="portfolio-concept"><span class="mono">DEVELOPER PORTFOLIO</span><h3>Projects.<br>Practice. Progress<span>✳</span></h3><p>DevOps projects, infrastructure, and continuous learning.</p><span class="concept-pill">dylan.dugadko_</span></div>
             </div>
           </Transition>
-          <div class="preview-caption">Illustrative {{ project.kind === 'cloud' ? 'architecture' : 'design' }} preview · Explore the implementation below</div>
+          <div class="preview-caption">Illustrative design preview · Explore the implementation below</div>
         </div>
         <div class="showcase-info" aria-live="off"><div><span class="mono">{{ project.type }}</span><h2>{{ project.name }}</h2></div><a :href="`https://github.com/dyldug/${project.repo}`" target="_blank" rel="noreferrer" class="round-link" :aria-label="`View ${project.name} on GitHub`">↗</a></div>
         <div class="project-controls"><div class="project-tabs" role="group" aria-label="Choose project"><button v-for="(item, i) in projects" :key="item.repo" :aria-pressed="selected === i" @click="selectProject(i)">{{ item.short }}</button></div><button class="pause" @click="playing = !playing" :aria-label="playing ? 'Pause project rotation' : 'Start project rotation'">{{ playing ? 'Ⅱ' : '▷' }}</button></div>
@@ -95,7 +93,7 @@ onUnmounted(() => { clearInterval(timer); reduced.removeEventListener('change', 
 
     <section id="projects" class="section projects-section">
       <div class="section-heading"><div><p class="mono">01 / SELECTED WORK</p><h2>Less talk. More building<span>.</span></h2></div><a href="https://github.com/dyldug" target="_blank" rel="noreferrer" class="text-link">All repositories ↗</a></div>
-      <div class="project-grid"><article v-for="(item, i) in projects" :key="item.repo" class="project-card"><div class="card-top"><span class="project-number">0{{ i + 1 }}</span><span class="mono">{{ i === 0 ? 'IN PROGRESS' : 'PERSONAL PROJECT' }}</span><span aria-hidden="true">{{ ['☀', '⌘', '✳'][i] }}</span></div><p class="category">{{ item.category }}</p><h3>{{ item.name }}</h3><p>{{ item.description }}</p><p class="project-detail">{{ item.detail }}</p><ul class="tags"><li v-for="tag in item.tags" :key="tag">{{ tag }}</li></ul><div class="card-links"><a :href="`https://github.com/dyldug/${item.repo}`" target="_blank" rel="noreferrer">Explore source ↗</a><a href="#main" @click="selectProject(i)" :aria-label="`Preview ${item.name}`">Preview ↑</a></div></article></div>
+      <div class="project-grid"><article v-for="(item, i) in projects" :key="item.repo" class="project-card"><div class="card-top"><span class="project-number">0{{ i + 1 }}</span><span class="mono">{{ i === 0 ? 'IN PROGRESS' : 'PERSONAL PROJECT' }}</span><span aria-hidden="true">{{ ['☀', '✳'][i] }}</span></div><p class="category">{{ item.category }}</p><h3>{{ item.name }}</h3><p>{{ item.description }}</p><p class="project-detail">{{ item.detail }}</p><ul class="tags"><li v-for="tag in item.tags" :key="tag">{{ tag }}</li></ul><div class="card-links"><a :href="`https://github.com/dyldug/${item.repo}`" target="_blank" rel="noreferrer">Explore source ↗</a><a href="#main" @click="selectProject(i)" :aria-label="`Preview ${item.name}`">Preview ↑</a></div></article></div>
     </section>
 
     <section id="toolkit" class="section toolkit-section"><div class="section-heading"><div><p class="mono">02 / THE TOOLKIT</p><h2>From local to cloud<span>.</span></h2></div><p class="section-aside">Tools I’ve worked with through<br>personal projects and hands-on training.</p></div><div class="toolkit-grid"><article><span class="tool-icon">&gt;_</span><h3>Build & automate</h3><p>Linux · Bash · Python · Git<br>Jenkins · GitLab CI · GitHub Actions</p></article><article><span class="tool-icon">⌘</span><h3>Package & deploy</h3><p>Docker · Docker Compose<br>Kubernetes · Helm · Terraform</p></article><article><span class="tool-icon">↗</span><h3>Operate & observe</h3><p>Azure · AWS<br>Prometheus · Grafana</p></article></div></section>
