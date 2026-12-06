@@ -1369,3 +1369,49 @@ footer .wordmark {
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
 }
+/* Keep supporting copy comfortably readable across screen sizes. */
+h1.personal-intro {
+  font-size: clamp(35px, 3.4vw, 49px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+.intro-copy { font-size: 19px; }
+.hero-note { font-size: 13px; }
+.availability { font-size: 11px; letter-spacing: .7px; }
+.section-heading p.mono, .about-copy > .mono { font-size: 12px; }
+.showcase-heading .mono, .mini-tag { font-size: 12px; }
+.showcase-info .mono { font-size: 11px; }
+.project-tabs button { font-size: 12px; padding: 8px 12px; }
+.preview-caption { font-size: 11px; }
+.project-card > p { font-size: 16px; }
+.project-card .project-detail { font-size: 14px; }
+.project-card .category { font-size: 12px !important; }
+.card-top .mono { font-size: 11px; }
+.tags li { font-size: 12px; }
+.card-links, .text-link { font-size: 14px; }
+.toolkit-grid h3 { font-size: 15px; }
+.about-copy > p:not(.mono) { font-size: 16px; }
+.education { font-size: 14px; }
+.education .mono { font-size: 11px; }
+.resume-links { font-size: 14px; }
+.art-label { font-size: 10px; }
+.art-sticker { font-size: 12px; }
+.contact-banner .mono { font-size: 11px; }
+footer p { font-size: 12px; }
+footer > div, footer .text-button { font-size: 13px; }
+.dialog-content > .mono { font-size: 12px; }
+.dialog-actions .button, .contact-resumes .resume-links { font-size: 14px; }
+@media (max-width: 800px) {
+  h1.personal-intro { font-size: clamp(34px, 6vw, 46px); }
+  .intro-copy { font-size: 18px; }
+  .toolkit-grid h3 { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .availability { font-size: 9px; }
+  .hero-note { font-size: 12px; }
+  .showcase-heading .mono, .mini-tag { font-size: 10px; }
+  .project-tabs button { font-size: 11px; padding: 8px 10px; }
+  .preview-caption { font-size: 10px; }
+  .art-label { font-size: 8px; }
+  .art-sticker { font-size: 10px; }
+}
