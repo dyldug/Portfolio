@@ -1207,3 +1207,165 @@ html[data-theme] {
 .wordmark .name-initial {
   color: var(--accent-ink);
 }
+/* Draw icons as vectors so their appearance never depends on emoji fonts. */
+.site-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.13em;
+  flex-shrink: 0;
+}
+.button .site-icon, .text-button .site-icon, .text-link .site-icon,
+.card-links .site-icon, .resume-links .site-icon, footer .site-icon {
+  font-size: 1.15em;
+}
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.theme-toggle, .pause, .dialog-close {
+  display: inline-grid;
+  place-items: center;
+}
+.sun .site-icon, .big-star .site-icon, .banner-star .site-icon {
+  display: block;
+}
+.little-star, .tool-icon {
+  display: inline-flex;
+}
+.stack-strip i {
+  display: inline-flex;
+}
+.site-header .wordmark {
+  font-size: 27px;
+}
+footer .wordmark {
+  font-size: 21px;
+}
+.toolkit-section .section-heading {
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 28px;
+}
+.toolkit-section .section-heading > div {
+  max-width: 560px;
+}
+.toolkit-section .section-aside {
+  max-width: 265px;
+  padding-bottom: 2px;
+}
+.toolkit-grid h3 {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 16px 0 13px;
+}
+.toolkit-grid p {
+  color: var(--accent-ink);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.85;
+}
+@media (max-width: 1100px) {
+  .toolkit-grid p { font-size: 16px; }
+}
+@media (max-width: 800px) {
+  .site-header { flex-wrap: wrap; padding-block: 20px; gap: 15px; }
+  .site-header .wordmark { font-size: 25px; }
+  .site-header nav { order: 3; width: 100%; justify-content: center; gap: 30px; }
+  .header-actions { margin-left: auto; }
+  .toolkit-section .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .toolkit-section .section-aside { max-width: 360px; font-size: 12px; }
+  .toolkit-grid { grid-template-columns: 1fr; gap: 25px; }
+  .toolkit-grid article { border: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+  .toolkit-grid article:first-child { border: 0; padding-top: 0; }
+  .toolkit-grid h3 { font-size: 13px; }
+  .toolkit-grid p { font-size: 20px; }
+}
+@media (max-width: 360px) {
+  .site-header .wordmark { font-size: 23px; }
+  .toolkit-grid p { font-size: 18px; }
+}
+.tool-category {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 16px;
+}
+.tool-category h3 {
+  margin: 0;
+}
+.decorative-bar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 24px 0;
+  border-block: 1px solid var(--line);
+  color: var(--accent-ink);
+}
+.decorative-bar > .site-icon {
+  width: 19px;
+  height: 19px;
+}
+.bar-track {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-ink));
+  opacity: .3;
+}
+.bar-track:nth-last-child(2), .bar-track:nth-last-child(4) {
+  transform: rotate(180deg);
+}
+.bar-track.short { flex: .4; }
+.bar-end {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .5;
+}
+.bar-center {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+}
+.bar-center i {
+  width: 3px;
+  height: 7px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: .35;
+}
+.bar-center i:nth-child(2), .bar-center i:nth-child(6) { height: 12px; opacity: .5; }
+.bar-center i:nth-child(3), .bar-center i:nth-child(5) { height: 17px; opacity: .7; }
+.bar-center i:nth-child(4) { height: 22px; opacity: 1; }
+@media (max-width: 600px) {
+  .decorative-bar { gap: 12px; padding-block: 20px; }
+  .bar-track.short { display: none; }
+}
+.contact-resumes {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.contact-resumes h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.contact-resumes .resume-links {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.contact-resumes .resume-links a {
+  padding-block: 5px;
+}
+.contact-dialog {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
