@@ -26,6 +26,6 @@ The existing GitHub Actions workflow deploys pushes to `main`.
 - Résumés: `public/resume/`.
 - Theme variables and responsive styles: `src/style.css`.
 
-Light mode is selected from 07:00 to 19:00 using the visitor's local time on page load. The theme toggle saves an override when local storage is available. Project rotation runs every eight seconds, pauses after manual selection, and is disabled initially for reduced-motion preferences. Animations also respect reduced motion.
+Light mode is selected from 07:00 to 18:00 using the visitor's local time on page load. The theme toggle saves an override when local storage is available. Project rotation runs every eight seconds, pauses after manual selection, and is disabled initially for reduced-motion preferences. Animations also respect reduced motion.
 
 Fonts load from Google Fonts, with system fallbacks when unavailable.

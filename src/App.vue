@@ -42,7 +42,7 @@ onMounted(() => {
   let saved
   try { saved = localStorage.getItem('portfolio-theme') } catch {}
   const hour = new Date().getHours()
-  setTheme(['light', 'dark'].includes(saved) ? saved : hour >= 7 && hour < 19 ? 'light' : 'dark')
+  setTheme(['light', 'dark'].includes(saved) ? saved : hour >= 7 && hour < 18 ? 'light' : 'dark')
   timer = setInterval(() => { if (playing.value && !document.hidden && !contact.value.open) selected.value = (selected.value + 1) % projects.length }, 8000)
   reduced.addEventListener('change', motionChanged)
 })
