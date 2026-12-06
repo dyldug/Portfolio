@@ -1,4 +1,4 @@
-# Dylan Dugadko — Portfolio
+# Dylan Dugadko - Portfolio
 
 Vue 3 + Vite portfolio, hosted on GitHub Pages at `/Portfolio/`.
 
