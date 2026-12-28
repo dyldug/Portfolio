@@ -15,7 +15,16 @@ const theme = ref('light')
 const contact = ref(null)
 const copied = ref(false)
 const copyMessage = ref('')
-let timer, returnFocus
+const copyCount = ref(0)
+const copyEffect = ref('plain')
+const copyFeedback = [
+  { message: 'Email copied.', effect: 'plain' },
+  { message: 'Copy combo! Email copied.', effect: 'spark' },
+  { message: 'Pipeline passed. Email copied.', effect: 'terminal' },
+  { message: 'Achievement unlocked: Clipboard Wizard. Email copied!', effect: 'gold' },
+  { message: 'All systems go. Email copied!', effect: 'orbit' },
+]
+let timer, returnFocus, contactSession = 0
 const base = import.meta.env.BASE_URL
 function setTheme(value) {
   theme.value = value
@@ -28,15 +37,33 @@ function toggleTheme() {
 function selectProject(index) { selected.value = index; playing.value = false }
 async function openContact() {
   returnFocus = document.activeElement
+  contactSession++
   copied.value = false
+  copyCount.value = 0
+  copyEffect.value = 'plain'
   copyMessage.value = ''
   await nextTick()
   contact.value.showModal()
 }
-function restoreFocus() { returnFocus?.focus() }
+function restoreFocus() { contactSession++; returnFocus?.focus() }
 async function copyEmail() {
-  try { await navigator.clipboard.writeText('Dylan.dugadko@gmail.com'); copied.value = true; copyMessage.value = 'Email copied.' }
-  catch { copyMessage.value = 'Please select and copy the email address above.' }
+  const session = contactSession
+  try {
+    await navigator.clipboard.writeText('Dylan.dugadko@gmail.com')
+    if (session !== contactSession) return
+    copied.value = true
+    const count = ++copyCount.value
+    // Keep the first two confirmations professional; unlock styles on repeated successful copies.
+    const tier = count < 3 ? 0 : count < 12 ? Math.floor(count / 3) : 1 + Math.floor((count - 12) / 3 + 3) % 4
+    const feedback = copyFeedback[tier]
+    copyEffect.value = feedback.effect
+    copyMessage.value = feedback.message
+  } catch {
+    if (session !== contactSession) return
+    copied.value = false
+    copyEffect.value = 'plain'
+    copyMessage.value = 'Please select and copy the email address above.'
+  }
 }
 function motionChanged(e) { if (e.matches) playing.value = false }
 onMounted(() => {
@@ -115,5 +142,5 @@ onUnmounted(() => { clearInterval(timer); reduced.removeEventListener('change', 
     <section class="contact-banner"><div><p class="mono">HAVE A ROLE OR A PROJECT IN MIND?</p><h2>Let’s build something good.</h2></div><button class="button primary" @click="openContact">Say hello <span><SiteIcon name="arrow-up-right" /></span></button><span class="banner-star" aria-hidden="true"><SiteIcon name="asterisk" /></span></section>
   </main>
   <footer class="wrap"><a class="wordmark" href="#"><span class="name-initial">d</span>ylan.<span class="name-initial">d</span>ugadko<span>_</span></a><p>Built with curiosity. And Vue.</p><div><a href="https://github.com/dyldug" target="_blank" rel="noreferrer">GitHub <SiteIcon name="arrow-up-right" /></a><a href="https://www.linkedin.com/in/dylan-dugadko" target="_blank" rel="noreferrer">LinkedIn <SiteIcon name="arrow-up-right" /></a><button class="text-button" @click="openContact">Email <SiteIcon name="arrow-up-right" /></button></div></footer>
-  <dialog ref="contact" class="contact-dialog" @close="restoreFocus" @click="e => { if (e.target === contact) contact.close() }"><div class="dialog-content"><button class="dialog-close" aria-label="Close contact dialog" @click="contact.close()"><SiteIcon name="close" /></button><p class="mono">LET’S CONNECT</p><h2>Good things start<br>with hello<span>.</span></h2><a class="email-address" href="mailto:Dylan.dugadko@gmail.com">Dylan.dugadko@gmail.com</a><div class="dialog-actions"><a class="button primary" href="mailto:Dylan.dugadko@gmail.com">Open email app <SiteIcon name="arrow-up-right" /></a><button class="button" @click="copyEmail">{{ copied ? 'Copied' : 'Copy address' }}</button></div><p class="copy-status" role="status">{{ copyMessage }}</p><div class="contact-resumes"><h3>My résumé</h3><div class="resume-links"><a :href="`${base}resume/Dylan-Dugadko-CV.pdf`" target="_blank" rel="noreferrer">English <SiteIcon name="arrow-up-right" /></a><a :href="`${base}resume/Dylan-Dugadko-CV-Hebrew.pdf`" target="_blank" rel="noreferrer">עברית <SiteIcon name="arrow-up-right" /></a></div></div></div></dialog>
+  <dialog ref="contact" class="contact-dialog" @close="restoreFocus" @click="e => { if (e.target === contact) contact.close() }"><div class="dialog-content"><button class="dialog-close" aria-label="Close contact dialog" @click="contact.close()"><SiteIcon name="close" /></button><p class="mono">LET’S CONNECT</p><h2>Good things start<br>with hello<span>.</span></h2><a class="email-address" href="mailto:Dylan.dugadko@gmail.com">Dylan.dugadko@gmail.com</a><div class="dialog-actions"><a class="button primary" href="mailto:Dylan.dugadko@gmail.com">Open email app <SiteIcon name="arrow-up-right" /></a><button class="button copy-button" :data-copy-effect="copyEffect" aria-label="Copy email address" @click="copyEmail">{{ copied ? 'Copied' : 'Copy address' }}</button></div><p class="copy-status" role="status"><span v-if="copyMessage" :key="`${copyCount}-${copyMessage}`" class="copy-feedback" :data-copy-effect="copyEffect"><SiteIcon v-if="copied" :name="copyEffect === 'terminal' ? 'terminal' : copyEffect === 'spark' || copyEffect === 'gold' ? 'asterisk' : copyEffect === 'orbit' ? 'sun' : 'check'" />{{ copyMessage }}</span></p><div class="contact-resumes"><h3>My résumé</h3><div class="resume-links"><a :href="`${base}resume/Dylan-Dugadko-CV.pdf`" target="_blank" rel="noreferrer">English <SiteIcon name="arrow-up-right" /></a><a :href="`${base}resume/Dylan-Dugadko-CV-Hebrew.pdf`" target="_blank" rel="noreferrer">עברית <SiteIcon name="arrow-up-right" /></a></div></div></div></dialog>
 </template>
