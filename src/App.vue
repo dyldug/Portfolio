@@ -74,7 +74,7 @@ onUnmounted(() => { clearInterval(timer); reduced.removeEventListener('change', 
         <div class="project-window">
           <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{{ project.repo || project.short }}</span><span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></div>
           <Transition name="preview" mode="out-in">
-            <div :key="project.kind" class="preview-content">
+            <div :key="project.kind" class="preview-content" :class="{ 'preview-content--screenshots': project.kind === 'weather' }">
               <div v-if="project.kind === 'weather'" class="weather-screenshots">
                 <a :href="`${base}weather-ops/studio.jpg`" target="_blank" rel="noreferrer"><img :src="`${base}weather-ops/studio.jpg`" alt="Weather Ops Studio theme with city forecast and saved cities" fetchpriority="high"></a>
                 <div class="weather-thumbnails">
