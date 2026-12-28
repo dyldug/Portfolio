@@ -1415,3 +1415,10 @@ footer > div, footer .text-button { font-size: 13px; }
   .art-label { font-size: 8px; }
   .art-sticker { font-size: 10px; }
 }
+
+.weather-screenshots { display:grid; gap:10px; padding:12px; }
+.weather-screenshots a { display:block; min-width:0; }
+.weather-screenshots img { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); }
+.weather-thumbnails { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.weather-thumbnails img { aspect-ratio: 16/9; object-fit:cover; object-position:top; }
+.weather-thumbnails span { display:block; margin-top:5px; font-size:11px; }
