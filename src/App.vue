@@ -73,19 +73,19 @@ onUnmounted(() => { clearInterval(timer); reduced.removeEventListener('change', 
         <div class="showcase-heading"><span class="mono">RECENT AND CURRENT PROJECTS</span><span class="mini-tag">{{ String(selected + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}</span></div>
         <div class="project-window">
           <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{{ project.repo || project.short }}</span><span aria-hidden="true"><SiteIcon name="arrow-up-right" /></span></div>
-          <Transition name="preview" mode="out-in">
-            <div :key="project.kind" class="preview-content" :class="{ 'preview-content--screenshots': project.kind === 'weather' }">
-              <div v-if="project.kind === 'weather'" class="weather-screenshots">
-                <a :href="`${base}weather-ops/studio.jpg`" target="_blank" rel="noreferrer"><img :src="`${base}weather-ops/studio.jpg`" alt="Weather Ops Studio theme with city forecast and saved cities" fetchpriority="high"></a>
-                <div class="weather-thumbnails">
+          <div class="preview-content">
+            <Transition name="preview" mode="out-in">
+              <div :key="project.kind" class="preview-panel">
+                <div v-if="project.kind === 'weather'" class="weather-screenshots">
+                  <a :href="`${base}weather-ops/studio.jpg`" target="_blank" rel="noreferrer"><img :src="`${base}weather-ops/studio.jpg`" alt="Weather Ops Studio theme with city forecast and saved cities" fetchpriority="high"><span>Studio theme</span></a>
                   <a :href="`${base}weather-ops/observatory.jpg`" target="_blank" rel="noreferrer"><img :src="`${base}weather-ops/observatory.jpg`" alt="Observatory theme with hourly forecast"><span>Observatory theme</span></a>
                   <a :href="`${base}weather-ops/weekly-seoul.jpg`" target="_blank" rel="noreferrer"><img :src="`${base}weather-ops/weekly-seoul.jpg`" alt="Seven-day weather forecast for Seoul"><span>Weekly forecast</span></a>
                 </div>
-              </div>
               <div v-else-if="project.kind === 'geck'" class="portfolio-concept"><span class="mono">UPCOMING PROJECT</span><h3>Geck Rekt<span>.</span></h3><p>Local and cloud builds for a Steam game.</p><span class="concept-pill">GitHub Actions · SteamPipe</span></div>
               <div v-else class="portfolio-concept"><span class="mono">DEVELOPER PORTFOLIO</span><h3>Projects.<br>Practice. Progress<span><SiteIcon name="asterisk" /></span></h3><p>DevOps projects, infrastructure, and continuous learning.</p><span class="concept-pill">dylan.dugadko_</span></div>
-            </div>
-          </Transition>
+              </div>
+            </Transition>
+          </div>
           <div class="preview-caption">{{ project.kind === 'weather' ? 'Weather Ops screenshots · Open an image to see it full-size' : project.kind === 'geck' ? 'Planned workflow · Not yet released' : 'Portfolio overview' }}</div>
         </div>
         <div class="showcase-info" aria-live="off"><div><span class="mono">{{ project.type }}</span><h2>{{ project.name }}</h2></div><a v-if="project.repo" :href="`https://github.com/dyldug/${project.repo}`" target="_blank" rel="noreferrer" class="round-link" :aria-label="`View ${project.name} on GitHub`"><SiteIcon name="arrow-up-right" /></a><a v-else-if="project.steam" :href="project.steam" target="_blank" rel="noreferrer" class="round-link" :aria-label="`View ${project.name} on Steam`"><SiteIcon name="arrow-up-right" /></a></div>
